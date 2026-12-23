@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Himalayan Gems | 12 hidden places in the Indian Himalayas</title>
+  <meta name="description" content="A Bootstrap 5 travel guide to twelve hidden Himalayan destinations, with filters, a comparison table and a trip planner.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9B%B0%3C/text%3E%3C/svg%3E">
+  <script>
+    /* Set the theme before the page paints, so dark-mode visitors don't see a white flash */
+    try {
+      const saved = localStorage.getItem("gems-theme");
+      const theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.bsTheme = theme;
+    } catch (e) { /* storage blocked: keep the light default */ }
+  </script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    /* Our own CSS sits AFTER bootstrap so it can override it */
+    :root {
+      --bs-primary: #1f4e5f;
+      --bs-primary-rgb: 31, 78, 95;
+      --saffron: #e0a030;
+    }
+
+    .btn-primary {
+      --bs-btn-bg: #1f4e5f;
+      --bs-btn-border-color: #1f4e5f;
+      --bs-btn-hover-bg: #173b48;
+      --bs-btn-hover-border-color: #173b48;
+    }
+
+    h1,
+    h2,
+    h3,
+    .navbar-brand {
+      font-family: 'Spectral', serif;
+    }
+
+    .slide {
+      height: 60vh;
+      min-height: 320px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* Hero photos. Slide 2 is an <img> in the markup so its crop can be tuned. */
+    .s1 {
+      background: url('images/p1.jpg') center/cover;
+    }
+
+    .s3 {
+      background: url('images/p3.jpg') center 40%/cover;
+    }
+
+    .plan-item .badge { font-weight: 500; }
+
+    /* Keep hero captions readable on bright photos, in light and dark mode */
+    .carousel-item.slide { position: relative; }
+    .carousel-item.slide::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, .7), rgba(0, 0, 0, .1) 65%);
+    }
+    .carousel-caption { color: #fff; text-shadow: 0 2px 10px rgba(0, 0, 0, .6); }
+    .carousel-caption h1, .carousel-caption h2 { color: #fff; }
+
+    .gem-icon {
+      font-size: 3rem;
+    }
+
+    .card .ph {
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card .ph img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* photo covers the emoji; if the file is missing it is removed and the emoji shows */
+    section {
+      scroll-margin-top: 70px;
+    }
+
+    /* so the sticky navbar doesn't cover headings */
+  </style>
+</head>
+
+<body id="top" data-bs-spy="scroll" data-bs-target="#nav" data-bs-offset="80">
+
+  <!-- 1. NAVBAR: sticky-top, responsive collapse, dropdown, button -->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top shadow-sm" id="nav">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#top">⛰ Himalayan Gems</a>
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="#destinations">Destinations</a></li>
+          <li class="nav-item"><a class="nav-link" href="#compare">Compare</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tips">Travel tips</a></li>
+          <li class="nav-item"><a class="nav-link" href="#plan">Plan a trip</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">By region</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#destinations" onclick="return filterGems('Himachal')">Himachal</a></li>
+              <li><a class="dropdown-item" href="#destinations" onclick="return filterGems('Uttarakhand')">Uttarakhand</a></li>
+              <li><a class="dropdown-item" href="#destinations" onclick="return filterGems('Ladakh')">Ladakh</a></li>
+              <li><a class="dropdown-item" href="#destinations" onclick="return filterGems('Sikkim')">Sikkim</a></li>
+              <li><a class="dropdown-item" href="#destinations" onclick="return filterGems('Arunachal')">Arunachal</a></li>
+              <li><a class="dropdown-item" href="#destinations" onclick="return filterGems('Kashmir')">Kashmir</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item" href="#destinations" onclick="return filterGems('all')">Show all</a></li>
+            </ul>
+          </li>
+        </ul>
+        <button class="btn btn-outline-secondary btn-sm" id="themeBtn">🌙 Dark mode</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2. CAROUSEL: only the first item has "active" -->
+  <div id="hero" class="carousel slide carousel-fade" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+      <button data-bs-target="#hero" data-bs-slide-to="0" class="active" aria-label="Slide 1"></button>
+      <button data-bs-target="#hero" data-bs-slide-to="1" aria-label="Slide 2"></button>
+      <button data-bs-target="#hero" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active slide s1">
+        <div class="carousel-caption text-start start-0 ms-5 bottom-0 mb-5">
+          <h1 class="display-4">Where the road ends, the valley begins</h1>
+          <p class="lead">Twelve hidden places across the Indian Himalayas, with what to expect.</p>
+          <a href="#destinations" class="btn btn-warning btn-lg">Explore the gems</a>
+        </div>
+      </div>
+     <div class="carousel-item slide">
+  <img src="images/p2.jpg" alt="Leh valley with mountains and a hilltop monastery"
+       class="d-block w-100 h-100" style="object-fit:cover; object-position:center 55%;">
+  <div class="carousel-caption text-start start-0 ms-5 bottom-0 mb-5" style="text-shadow:0 2px 8px rgba(0,0,0,.8);">
+    <h2 class="display-5">Monasteries above the clouds</h2>
+    <p>Key, Tawang and Thiksey sit on ridges at 3,000 m and higher.</p>
+  </div>
+</div>
+      <div class="carousel-item slide s3">
+        <div class="carousel-caption text-start start-0 ms-5 bottom-0 mb-5">
+          <h2 class="display-5">Meadows that bloom for ten weeks a year</h2>
+          <p>The Valley of Flowers is at its best from mid-July to August.</p>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" data-bs-target="#hero" data-bs-slide="prev"><span
+        class="carousel-control-prev-icon"></span><span class="visually-hidden">Previous</span></button>
+    <button class="carousel-control-next" data-bs-target="#hero" data-bs-slide="next"><span
+        class="carousel-control-next-icon"></span><span class="visually-hidden">Next</span></button>
+  </div>
+
+  <main class="container py-5">
+
+    <!-- 3. GRID + UTILITIES: row / col-md-4, text-center, display-*, mb-* -->
+    <section class="row text-center mb-5 g-4">
+      <div class="col-md-4">
+        <div class="gem-icon">🏔</div>
+        <h3 class="h5">High altitude</h3>
+        <p class="text-body-secondary">Most gems are above 2,500 m. Plan a day or two to adjust.</p>
+      </div>
+      <div class="col-md-4">
+        <div class="gem-icon">🗓</div>
+        <h3 class="h5">Short seasons</h3>
+        <p class="text-body-secondary">Many roads and trails close from October to May because of snow.</p>
+      </div>
+      <div class="col-md-4">
+        <div class="gem-icon">🪪</div>
+        <h3 class="h5">Permits</h3>
+        <p class="text-body-secondary">Some border areas need permits. Check before you go.</p>
+      </div>
+    </section>
+
+    <!-- 4. CARDS (built from the list in the script below) + btn-group filter -->
+    <section id="destinations">
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <h2 class="mb-0">Latest destinations</h2>
+        <div class="btn-group" role="group" aria-label="Filter by difficulty">
+          <button class="btn btn-outline-primary active" data-filter="all" onclick="filterGems('all')">All</button>
+          <button class="btn btn-outline-primary" data-filter="Easy" onclick="filterGems('Easy')">Easy</button>
+          <button class="btn btn-outline-primary" data-filter="Moderate" onclick="filterGems('Moderate')">Moderate</button>
+          <button class="btn btn-outline-primary" data-filter="Hard" onclick="filterGems('Hard')">Hard</button>
+        </div>
+      </div>
+      <p class="small text-body-secondary mb-2" aria-live="polite"><span id="filterNote"></span></p>
+      <div class="row g-4" id="gemGrid"></div>
+    </section>
+
+    <!-- 5. TABLE (responsive + striped + hover) with PROGRESS bars -->
+    <section id="compare" class="mt-5 pt-3">
+      <h2>Compare at a glance</h2>
+      <p class="text-body-secondary">The bar shows how demanding each place is.</p>
+      <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th>Place</th>
+              <th>Altitude</th>
+              <th>Best months</th>
+              <th style="min-width:160px">Effort</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. TABS + LIST GROUP: seasons -->
+    <section class="mt-5 pt-3">
+      <h2>When to go</h2>
+      <ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab"
+            data-bs-target="#spring">Spring</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#summer">Summer</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#autumn">Autumn</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#winter">Winter</button></li>
+      </ul>
+      <div class="tab-content border border-top-0 rounded-bottom p-3">
+        <div class="tab-pane fade show active" id="spring">
+          <ul class="list-group">
+            <li class="list-group-item">Tawang: rhododendrons and clear passes (Mar to May)</li>
+            <li class="list-group-item">Tirthan Valley: quiet trails and trout fishing</li>
+          </ul>
+        </div>
+        <div class="tab-pane fade" id="summer">
+          <ul class="list-group">
+            <li class="list-group-item">Spiti and Pangong Tso: roads fully open (Jun to Sep)</li>
+            <li class="list-group-item">Valley of Flowers: peak bloom (Jul to Aug)</li>
+            <li class="list-group-item">Gurez: green and cool, while the plains are hot</li>
+          </ul>
+        </div>
+        <div class="tab-pane fade" id="autumn">
+          <ul class="list-group">
+            <li class="list-group-item">Tirthan Valley: crisp air, golden light (Sep to Nov)</li>
+            <li class="list-group-item">Spiti: very clear skies, but cold nights by October</li>
+          </ul>
+        </div>
+        <div class="tab-pane fade" id="winter">
+          <ul class="list-group">
+            <li class="list-group-item">Spiti in winter: snow leopard sightings, but few services and many closed roads
+            </li>
+            <li class="list-group-item">Most high passes are shut. Not for a first trip.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ACCORDION: FAQ -->
+    <section id="tips" class="mt-5 pt-3">
+      <h2>Travel tips</h2>
+      <div class="accordion" id="faq">
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button" data-bs-toggle="collapse"
+              data-bs-target="#q1">How do I handle altitude sickness?</button></h3>
+          <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faq">
+            <div class="accordion-body">Climb slowly, drink water, and rest on your first day above 3,000 m. If you get
+              a bad headache, vomiting or confusion, go down and see a doctor.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse"
+              data-bs-target="#q2">What should I pack?</button></h3>
+          <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faq">
+            <div class="accordion-body">Layers, a windproof jacket, sunscreen, sunglasses, a power bank, cash (ATMs are
+              rare), and any regular medicines.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse"
+              data-bs-target="#q3">Will my phone work?</button></h3>
+          <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faq">
+            <div class="accordion-body">Expect patchy signal. Download offline maps before you leave.</div>
+          </div>
+        </div>
+      </div>
+      <div class="alert alert-warning mt-3" role="alert">Permit rules and road conditions change. Check with local
+        authorities before you travel.</div>
+    </section>
+
+    <!-- 8. FORM + TOOLTIP + TOAST -->
+    <section id="plan" class="mt-5 pt-3">
+      <h2>Plan a trip</h2>
+      <form class="row g-3" id="planForm">
+        <div class="col-md-6"><label class="form-label" for="name">Your name</label><input class="form-control"
+            id="name" required></div>
+        <div class="col-md-6"><label class="form-label" for="dest">Destination</label><select class="form-select"
+            id="dest"></select></div>
+        <div class="col-md-6"><label class="form-label" for="days">Days <span data-bs-toggle="tooltip"
+              title="Add 1 or 2 days to adjust to altitude">ⓘ</span></label><input type="range" class="form-range"
+            id="days" min="3" max="14" value="6" oninput="dv.textContent=this.value"><span id="dv"
+            class="badge text-bg-secondary">6</span> days</div>
+        <div class="col-md-6"><label class="form-label d-block">Travelling</label>
+          <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="who" id="w1" value="Solo"
+              checked><label class="form-check-label" for="w1">Solo</label></div>
+          <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="who"
+              id="w2" value="With friends"><label class="form-check-label" for="w2">With friends</label></div>
+          <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="who"
+              id="w3" value="Family"><label class="form-check-label" for="w3">Family</label></div>
+        </div>
+        <div class="col-12"><button class="btn btn-primary" type="submit">Save my plan</button></div>
+      </form>
+
+      <div class="mt-4" id="plansWrap" hidden>
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h3 class="h5 mb-0">My saved plans</h3>
+          <button class="btn btn-outline-danger btn-sm" id="clearPlans" type="button">Clear all</button>
+        </div>
+        <ul class="list-group" id="plansList"></ul>
+        <p class="small text-body-secondary mt-2 mb-0">Saved in this browser only (localStorage).</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- TOAST (appears after saving the form) -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="saveToast" class="toast text-bg-success" role="status">
+      <div class="toast-body" id="toastMsg"></div>
+    </div>
+  </div>
+
+  <!-- MODAL (one modal, filled with whichever gem you click) -->
+  <div class="modal fade" id="gemModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h4" id="mTitle"></h2><button class="btn-close" data-bs-dismiss="modal"
+            aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="mBody"></div>
+        <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-body-tertiary text-center py-4 mt-5 text-body-secondary">Made while learning Bootstrap 5.3. Facts
+    are approximate; verify before travelling.</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script>
+    /* All the content lives in ONE array. Add a new gem here and the cards, table and form update by themselves. */
+    const gems = [
+      {
+        name: "Spiti Valley", region: "Himachal", alt: 3800, months: "Jun–Oct", level: "Hard", effort: 80, icon: "🏜", color: "#c9a27a",
+        blurb: "A cold desert with white-walled monasteries.",
+        see: ["Key Monastery", "Chandratal Lake", "Kibber and Komic villages", "Pin Valley"],
+        tip: "Fuel is limited. Fill up in Kaza."
+      },
+      {
+        name: "Valley of Flowers", region: "Uttarakhand", alt: 3500, months: "Jul–Sep", level: "Moderate", effort: 60, icon: "🌸", color: "#e7a9c4",
+        blurb: "A UNESCO World Heritage meadow full of alpine flowers.",
+        see: ["Ghangaria base village", "Hemkund Sahib", "Pushpawati river"],
+        tip: "The trek starts from Govindghat, then goes on foot via Ghangaria. Entry is day-trip only."
+      },
+      {
+        name: "Pangong Tso", region: "Ladakh", alt: 4350, months: "May–Sep", level: "Moderate", effort: 65, icon: "💧", color: "#6fb3d2",
+        blurb: "A long lake that changes colour through the day.",
+        see: ["Sunrise at the shore", "Spangmik village", "The road over Chang La pass"],
+        tip: "Stay a night at the lake and rest the day before. Check current permit rules."
+      },
+      {
+        name: "Tawang", region: "Arunachal", alt: 3050, months: "Mar–Oct", level: "Moderate", effort: 55, icon: "🛕", color: "#d98a4a",
+        blurb: "Home to India's largest monastery, reached over Sela Pass.",
+        see: ["Tawang Monastery", "Sela Pass", "Madhuri (Sangetsar) Lake"],
+        tip: "Indian visitors need an Inner Line Permit. Apply online ahead of time."
+      },
+      {
+        name: "Gurez Valley", region: "Kashmir", alt: 2400, months: "Jun–Sep", level: "Moderate", effort: 50, icon: "🌲", color: "#7fae82",
+        blurb: "A quiet valley along the Kishanganga river.",
+        see: ["Habba Khatoon peak", "Kishanganga river", "Dawar village"],
+        tip: "The road over Razdan Pass is closed in winter. Carry ID."
+      },
+      {
+        name: "Tirthan Valley", region: "Himachal", alt: 1600, months: "Mar–Jun, Sep–Nov", level: "Easy", effort: 25, icon: "🎣", color: "#8fb8a0",
+        blurb: "A gentle river valley beside Great Himalayan National Park.",
+        see: ["Great Himalayan National Park", "Jibhi waterfall", "Trout fishing"],
+        tip: "A good first Himalayan trip. Homestays are friendly and cheap."
+      },
+      {
+        name: "Zuluk", region: "Sikkim", alt: 2900, months: "Mar–May, Oct–Dec", level: "Moderate", effort: 45, icon: "🛣", color: "#b9a0d0",
+        blurb: "A village on the old Silk Route, known for its zigzag mountain road.",
+        see: ["Thambi View Point (Kanchenjunga views)", "The zigzag road", "Nathang Valley"],
+        tip: "You need a permit, usually arranged through a local travel agent or homestay. Roads can be rough."
+      },
+      {
+        name: "Chopta", region: "Uttarakhand", alt: 2680, months: "Mar–Jun, Sep–Nov", level: "Moderate", effort: 50, icon: "⛰", color: "#8fc09a",
+        blurb: "Meadows and forest, and the start of the trek to Tungnath.",
+        see: ["Tungnath temple (about 3,680 m)", "Chandrashila summit", "Deoria Tal lake"],
+        tip: "Tungnath is a short but steep trek. Start early for clear views."
+      },
+      {
+        name: "Chitkul", region: "Himachal", alt: 3450, months: "Apr–Oct", level: "Moderate", effort: 50, icon: "🏡", color: "#d2b48c",
+        blurb: "A wooden-house village on the Baspa river, close to the Tibet border.",
+        see: ["Baspa river", "Chitkul fort and temple", "Rakchham village"],
+        tip: "It is the last village on this road. Carry ID and cash."
+      },
+      {
+        name: "Munsiyari", region: "Uttarakhand", alt: 2200, months: "Mar–Jun, Sep–Nov", level: "Moderate", effort: 45, icon: "🏔", color: "#9bb7d4",
+        blurb: "A village facing the five Panchachuli peaks.",
+        see: ["Panchachuli view points", "Birthi Falls", "Start of the Milam glacier trek"],
+        tip: "Winter brings snow and closed roads. Spring and autumn give the clearest views."
+      },
+      {
+        name: "Nubra Valley", region: "Ladakh", alt: 3050, months: "Jun–Sep", level: "Hard", effort: 70, icon: "🐪", color: "#e3c38f",
+        blurb: "Sand dunes, double-humped camels and green villages, reached over Khardung La.",
+        see: ["Hunder sand dunes", "Diskit Monastery", "Panamik hot springs"],
+        tip: "Khardung La is above 5,000 m. Spend a few days in Leh first. Check current permit rules."
+      },
+      {
+        name: "Ziro Valley", region: "Arunachal", alt: 1500, months: "Mar–Oct", level: "Easy", effort: 20, icon: "🌾", color: "#b5d38a",
+        blurb: "Rice fields and bamboo houses, home of the Apatani people.",
+        see: ["Apatani villages", "Paddy fields", "Tarin fish farm"],
+        tip: "Indian visitors need an Inner Line Permit. The Ziro Music Festival in late September books out early."
+      }
+    ];
+
+    const levelColor = {Easy: "success", Moderate: "warning", Hard: "danger"};
+    /* Photos: put them in an "images" folder next to this file, named after the place
+       e.g. images/spiti-valley.jpg, images/zuluk.jpg. To use another path, add img:"images/my-photo.jpg" to a gem. */
+    const imgPath = g => g.img || "images/" + g.name.toLowerCase().replace(/[^a-z]+/g, "-") + ".jpg";
+    const grid = document.getElementById("gemGrid");
+
+    function render(list) {
+      grid.innerHTML = list.map(g => `
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="card h-100 shadow-sm">
+        <div class="ph" style="background:${g.color}">${g.icon}<img src="${imgPath(g)}" alt="${g.name}" loading="lazy" onerror="this.remove()"></div>
+        <div class="card-body d-flex flex-column">
+          <div class="mb-2">
+            <span class="badge text-bg-${levelColor[g.level]}">${g.level}</span>
+            <span class="badge text-bg-secondary">${g.region}</span>
+          </div>
+          <h3 class="card-title h5">${g.name}</h3>
+          <p class="card-text">${g.blurb}</p>
+          <p class="small text-body-secondary mt-auto mb-2">${g.alt.toLocaleString()} m · Best: ${g.months}</p>
+          <button class="btn btn-primary" onclick="openGem('${g.name}')">See details</button>
+        </div>
+      </div>
+    </div>`).join("") || `<p class="text-body-secondary">No gems match that filter.</p>`;
+    }
+
+    // Works for both the difficulty buttons and the "By region" menu. Returns false so links don't jump.
+    function filterGems(key) {
+      const list = key === "all" ? gems : gems.filter(g => g.level === key || g.region === key);
+      render(list);
+      document.querySelectorAll("#destinations .btn-group .btn").forEach(b => {
+        const on = b.dataset.filter === key;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on);
+      });
+      document.getElementById("filterNote").textContent =
+        key === "all" || ["Easy", "Moderate", "Hard"].includes(key) ? "" : `Showing ${key} only. `;
+      document.getElementById("destinations").scrollIntoView({behavior: "smooth"});
+      return false;
+    }
+
+    function openGem(name) {
+      const g = gems.find(x => x.name === name);
+      document.getElementById("mTitle").textContent = g.name;
+      document.getElementById("mBody").innerHTML = `
+    <img src="${imgPath(g)}" alt="${g.name}" class="img-fluid rounded mb-3 w-100" onerror="this.remove()">
+    <p>${g.blurb}</p>
+    <h3 class="h6">Don't miss</h3>
+    <ul class="list-group list-group-flush mb-3">${g.see.map(s => `<li class="list-group-item">${s}</li>`).join("")}</ul>
+    <div class="alert alert-info mb-0"><strong>Tip:</strong> ${g.tip}</div>`;
+      bootstrap.Modal.getOrCreateInstance("#gemModal").show();
+    }
+
+    // Table + progress bars + destination dropdown, all from the same array
+    document.getElementById("tableBody").innerHTML = gems.map(g => `
+  <tr><td>${g.name}</td><td>${g.alt.toLocaleString()} m</td><td>${g.months}</td>
+  <td><div class="progress" role="progressbar" aria-label="Effort for ${g.name}" aria-valuenow="${g.effort}" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar bg-${levelColor[g.level]}" style="width:${g.effort}%"></div></div></td></tr>`).join("");
+    document.getElementById("dest").innerHTML = gems.map(g => `<option>${g.name}</option>`).join("");
+
+    // ---- Saved trip plans (kept in localStorage) ----
+    // User-typed text is only ever inserted with textContent, never innerHTML.
+    const PLANS_KEY = "gems-plans";
+    const loadPlans = () => {
+      try {
+        const data = JSON.parse(localStorage.getItem(PLANS_KEY));
+        return Array.isArray(data) ? data : [];
+      } catch (e) { return []; }
+    };
+    const storePlans = plans => {
+      try { localStorage.setItem(PLANS_KEY, JSON.stringify(plans)); } catch (e) { /* storage blocked */ }
+    };
+
+    function renderPlans(plans) {
+      const list = document.getElementById("plansList");
+      list.replaceChildren(...plans.map((p, i) => {
+        const li = document.createElement("li");
+        li.className = "list-group-item d-flex justify-content-between align-items-center gap-2 plan-item";
+        const text = document.createElement("span");
+        text.textContent = `${p.name}: ${p.dest}, ${p.days} days `;
+        const who = document.createElement("span");
+        who.className = "badge text-bg-secondary";
+        who.textContent = p.who;
+        text.append(who);
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "btn-close";
+        del.setAttribute("aria-label", `Delete plan for ${p.dest}`);
+        del.onclick = () => { const next = loadPlans().filter((_, j) => j !== i); storePlans(next); renderPlans(next); };
+        li.append(text, del);
+        return li;
+      }));
+      document.getElementById("plansWrap").hidden = plans.length === 0;
+    }
+
+    document.getElementById("planForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const plan = {
+        name: document.getElementById("name").value.trim(),
+        dest: document.getElementById("dest").value,
+        days: Number(document.getElementById("days").value),
+        who: document.querySelector('input[name="who"]:checked').value
+      };
+      const plans = [...loadPlans(), plan].slice(-20);   // keep the latest 20
+      storePlans(plans);
+      renderPlans(plans);
+      document.getElementById("toastMsg").textContent = `Saved: ${plan.name} → ${plan.dest}, ${plan.days} days`;
+      bootstrap.Toast.getOrCreateInstance("#saveToast").show();
+      e.target.reset();
+      document.getElementById("dv").textContent = document.getElementById("days").value;
+    });
+    document.getElementById("clearPlans").onclick = () => { storePlans([]); renderPlans([]); };
+    renderPlans(loadPlans());
+
+    // Tooltips must be switched on manually
+    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));
+
+    // Dark mode: Bootstrap 5.3 themes itself from the data-bs-theme attribute.
+    // The saved choice (or the system setting) was already applied in <head>; this just keeps the button in sync.
+    const themeBtn = document.getElementById("themeBtn");
+    const syncThemeBtn = () => {
+      themeBtn.textContent = document.documentElement.dataset.bsTheme === "dark" ? "☀ Light mode" : "🌙 Dark mode";
+    };
+    themeBtn.onclick = () => {
+      const next = document.documentElement.dataset.bsTheme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.bsTheme = next;
+      try { localStorage.setItem("gems-theme", next); } catch (e) { /* ignore */ }
+      syncThemeBtn();
+    };
+    syncThemeBtn();
+
+    render(gems);
+  </script>
+</body>
+
+</html>
