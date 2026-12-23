@@ -67,4 +67,4 @@ docs/           screenshots used in this README
 
 Facts (altitudes, seasons, permit rules) are approximate and written for learning purposes. Check current conditions with local authorities before travelling.
 
-**Photo credits:** _add your line here, e.g. "All photos taken by me" or the source and licence of each photo._
+**Photo credits:**  Photos taken from www.pexels.com
