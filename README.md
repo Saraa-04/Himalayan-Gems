@@ -2,7 +2,7 @@
 
 A responsive travel guide to twelve hidden places in the Indian Himalayas, built with **Bootstrap 5.3** and vanilla JavaScript. No build step: it is plain HTML, CSS and JS.
 
-**Live demo:** https://YOUR-USERNAME.github.io/YOUR-REPO-NAME/
+**Live demo:** https://Saraa-04.github.io/Himalayan-Gems/
 
 ![Home page](docs/screenshot-home.jpg)
 
